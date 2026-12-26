@@ -42,7 +42,6 @@ async function fetchUserDetail(id: string) {
 const GENDER_OPTIONS = [
   { value: "MALE", label: "Male" },
   { value: "FEMALE", label: "Female" },
-  { value: "OTHER", label: "Other" },
 ]
 const LANGUAGE_OPTIONS = ["Kinyarwanda", "English", "French", "Swahili"]
 const EDUCATION_OPTIONS = [
