@@ -73,6 +73,7 @@ const navigationGroups: {
       { title: "Active Bookings", url: "/admin/active-bookings", icon: Dot, badgeKey: "activeBookings" },
       { title: "Completed Bookings", url: "/admin/completed-bookings", icon: CheckCircle },
       { title: "Services", url: "/admin/services", icon: Workflow },
+      { title: "Job Posts", url: "/admin/jobs", icon: BriefcaseBusiness },
       { title: "Conversations", url: "/admin/conversations", icon: MessageSquare },
     ],
   },

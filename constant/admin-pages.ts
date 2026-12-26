@@ -16,6 +16,7 @@ export const PAGE_ACCESS: Record<string, PageAccess> = {
   "/admin/active-bookings": ["bookings.view"],
   "/admin/completed-bookings": ["bookings.view"],
   "/admin/services": ["services.view"],
+  "/admin/jobs": ["services.view"],
   "/admin/conversations": ["conversations.view"],
   "/admin/verifications": ["verifications.view"],
   "/admin/company-services": ["company_services.review"],
