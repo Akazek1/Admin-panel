@@ -668,3 +668,35 @@ export async function setAdminPreference(key: string, value: unknown): Promise<A
   const body = response.data?.data ?? response.data;
   return body && typeof body === "object" && !Array.isArray(body) ? body : {};
 }
+
+// --- Job posts (marketplace jobs) ---
+// Archive = status CLOSED; reopen = OPEN. Admins can also edit the post text and budget.
+export interface AdminJob {
+  id: string;
+  title: string;
+  description: string;
+  status: "OPEN" | "CLOSED" | "AWARDED" | "CANCELLED";
+  budgetMin: number | null;
+  budgetMax: number | null;
+  scheduleType: string | null;
+  createdAt: string;
+  category: { id: string; name: string };
+  employer: { id: string; firstName: string | null; lastName: string | null; phoneNumber?: string | null } | null;
+  _count?: { applications: number };
+}
+
+export async function getAdminJobs(status?: string): Promise<AdminJob[]> {
+  const response = await axiosInstance.get("/admin/jobs", { params: status && status !== "ALL" ? { status, limit: 100 } : { limit: 100 } });
+  return unwrapList<AdminJob>(response.data);
+}
+
+export async function setAdminJobStatus(id: string, status: AdminJob["status"]): Promise<void> {
+  await axiosInstance.patch(`/admin/jobs/${id}/status`, { status });
+}
+
+export async function updateAdminJob(
+  id: string,
+  data: { title?: string; description?: string; budgetMin?: number | null; budgetMax?: number | null; scheduleType?: string | null },
+): Promise<void> {
+  await axiosInstance.patch(`/admin/jobs/${id}`, data);
+}
