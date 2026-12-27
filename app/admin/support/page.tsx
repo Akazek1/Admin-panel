@@ -276,7 +276,7 @@ function SupportSettingsDialog({ open, onOpenChange }: { open: boolean; onOpenCh
     enabled: open,
   })
   // Public endpoint: the same value guests see in the app.
-  const { data: contact } = useQuery<{ phone: string; isDefault: boolean }>({
+  const { data: contact } = useQuery<{ phone: string | null; isDefault: boolean }>({
     queryKey: ["support-contact-phone"],
     queryFn: async () => unwrap(await axiosInstance.get("/support/contact")),
     enabled: open,
@@ -289,7 +289,7 @@ function SupportSettingsDialog({ open, onOpenChange }: { open: boolean; onOpenCh
     if (welcomeData) setWelcome(Object.fromEntries(welcomeData.messages.map((m) => [m.locale, m.content ?? ""])))
   }, [welcomeData])
   useEffect(() => {
-    if (contact) setContactPhone(contact.phone)
+    if (contact) setContactPhone(contact.phone ?? "")
   }, [contact])
 
   // Accounts created before support chat existed have no thread, so they
@@ -337,7 +337,7 @@ function SupportSettingsDialog({ open, onOpenChange }: { open: boolean; onOpenCh
   // What the admin actually edited — one Save button sends just these.
   const changedNames = (staff ?? []).filter((s) => (names[s.id] ?? "").trim() !== (s.supportDisplayName ?? ""))
   const changedWelcome = (welcomeData?.messages ?? []).filter((m) => (welcome[m.locale] ?? "").trim() !== (m.content ?? ""))
-  const phoneChanged = !!contact && contactPhone.trim() !== contact.phone
+  const phoneChanged = !!contact && contactPhone.trim() !== (contact.phone ?? "")
   const changeCount = changedNames.length + changedWelcome.length + (phoneChanged ? 1 : 0)
 
   const saveAll = async () => {
@@ -433,12 +433,12 @@ function SupportSettingsDialog({ open, onOpenChange }: { open: boolean; onOpenCh
             <div className="flex items-center gap-3">
               <Input
                 className="h-9 w-56 border-white/10 bg-background/70"
-                placeholder="+250789737838"
+                placeholder="+250 7XX XXX XXX"
                 maxLength={24}
                 value={contactPhone}
                 onChange={(e) => setContactPhone(e.target.value)}
               />
-              {contact?.isDefault && !phoneChanged && <span className="text-xs text-muted-foreground">Default number</span>}
+              {contact?.isDefault && !phoneChanged && <span className="text-xs text-muted-foreground">Not set yet</span>}
             </div>
           </section>
 
