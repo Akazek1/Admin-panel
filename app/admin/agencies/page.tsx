@@ -105,8 +105,7 @@ function issueTone(count: number) {
 }
 
 function formatMoney(value: number) {
-  if (!value) return "KES 0"
-  return `KES ${new Intl.NumberFormat("en-US").format(value)}`
+  return `${new Intl.NumberFormat("en-US").format(value)} RWF`
 }
 
 function relativeDate(value?: string | null) {
@@ -128,7 +127,7 @@ function StatCard({
 }: {
   title: string
   value: string | number
-  description: string
+  description?: string
   icon: React.ElementType
   tone: "green" | "blue" | "amber" | "purple" | "red"
 }) {
@@ -147,10 +146,10 @@ function StatCard({
       </div>
       <div className="min-w-0">
         <div className="flex items-baseline gap-2">
-          <p className="text-xl font-semibold leading-tight">{value}</p>
+          <p className="whitespace-nowrap text-xl font-semibold leading-tight">{value}</p>
           <p className="truncate text-sm font-medium leading-tight">{title}</p>
         </div>
-        <p className="mt-0.5 truncate text-xs text-muted-foreground">{description}</p>
+        {description && <p className="mt-0.5 truncate text-xs text-muted-foreground">{description}</p>}
       </div>
     </div>
   )
@@ -463,11 +462,11 @@ export default function AgenciesPage() {
         </header>
 
         <div className="grid grid-cols-1 gap-2 md:grid-cols-2 xl:grid-cols-4 min-[1800px]:grid-cols-7">
-          <StatCard title="Total Agencies" value={totalAgencies} description="+8 vs last month" icon={Building2} tone="green" />
+          <StatCard title="Total Agencies" value={totalAgencies} icon={Building2} tone="green" />
           <StatCard title="Verified Agencies" value={verifiedAgencies} description={`${totalAgencies ? Math.round((verifiedAgencies / totalAgencies) * 100) : 0}% of total`} icon={ShieldCheck} tone="green" />
           <StatCard title="Pending Approval" value={pendingAgencies} description="Needs review" icon={CheckCircle2} tone="amber" />
-          <StatCard title="Active Workers" value={totalWorkers.toLocaleString()} description="+12% vs last month" icon={Users} tone="blue" />
-          <StatCard title="Active Placements" value={totalPlacements.toLocaleString()} description="+9% vs last month" icon={BriefcaseBusiness} tone="purple" />
+          <StatCard title="Active Workers" value={totalWorkers.toLocaleString()} icon={Users} tone="blue" />
+          <StatCard title="Active Placements" value={totalPlacements.toLocaleString()} icon={BriefcaseBusiness} tone="purple" />
           <StatCard title="Unresolved Issues" value={totalIssues} description="Needs action" icon={TriangleAlert} tone="red" />
           <StatCard title="Unpaid Commissions" value={formatMoney(totalUnpaid)} description={`${(agencies ?? []).filter((agency) => unpaidPlacements(agency).length).length} agencies`} icon={CircleDollarSign} tone="amber" />
         </div>
